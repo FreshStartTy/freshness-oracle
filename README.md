@@ -6,19 +6,6 @@ Freshness Oracle is a live x402-paywalled API on Base. Agents send a URL and opt
 
 This repo publishes the **offline verifier SDK**, the **attestation JSON schema**, and signed example responses so any agent or inference marketplace can verify Freshness Oracle proofs without trusting the server.
 
-
-## Open Agentic Web site (live)
-
-**https://freshstartty.github.io/freshness-oracle/**
-
-The `site/` folder is a working Open Agentic Website (MVP profile 0.3) around Freshness Oracle:
-a browser proof workbench, three-agent Neuro SAN network (`freshness_oracle`), BYOK assistant,
-in-browser EIP-191 verifier, and a read-only action bridge for peer sites.
-
-- Network URL: `https://freshstartty.github.io/freshness-oracle/freshness_oracle`
-- Manifest: `https://freshstartty.github.io/freshness-oracle/agent-manifest.json`
-- Deployed to GitHub Pages by `.github/workflows/pages.yml`
-
 ## Live API
 
 Base URL:
@@ -26,6 +13,8 @@ Base URL:
 ```
 https://gfecgchzdozxivlrqttm.supabase.co/functions/v1/freshness-oracle
 ```
+
+Machine-readable discovery: `/.well-known/x402` and `/llms.txt` under that base URL.
 
 | Endpoint | Price (USDC on Base, x402) | What it returns |
 | --- | --- | --- |
