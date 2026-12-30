@@ -5,7 +5,7 @@ import { verifyOracleProof } from "./vendor/verify-core.js";
 export const ORACLE_BASE = "https://gfecgchzdozxivlrqttm.supabase.co/functions/v1/freshness-oracle";
 export const SIGNER = "0xE905883b00db53DfC2c15587ccEDc57350c928D1";
 export const PAY_TO = "0xf9F8070DDEd90BA58ca149d68Ed4e3a55d16D8B5";
-export const SITE_ORIGIN = "https://freshstartty.github.io/freshness-oracle";
+export const SITE_ORIGIN = new URL("./", import.meta.url).href.replace(/\/$/, "");
 export const NETWORK_URL = `${SITE_ORIGIN}/freshness_oracle`;
 
 export const TIERS = [
@@ -388,6 +388,8 @@ export class App {
 function bindPageEvents() {
   const page = App.page;
   page.restore();
+  const networkLabel = document.getElementById("network-url");
+  if (networkLabel) networkLabel.textContent = NETWORK_URL;
 
   const form = document.getElementById("preview-form");
   if (form) {
