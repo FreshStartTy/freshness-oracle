@@ -1,12 +1,13 @@
-<!doctype html>
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Freshness Oracle — Open Trust Desk for the Agentic Web</title>
-  <meta name="description" content="Signed proof of what the web says right now. An open agentic website: preview any page, verify the EIP-191 signature in your browser, and let your own agents call the oracle.">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="Signed proof of what the web says right now. An open agentic website: preview any page, verify the EIP-191 signature in your browser, and let your own agents call the oracle." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
   <script type="module" src="script.js"></script>
   <script type="module" src="site.js"></script>
 </head>
@@ -59,17 +60,17 @@
 
           <form id="preview-form" class="form">
             <label for="url-input">Page URL</label>
-            <input id="url-input" name="url" type="url" placeholder="https://example.com" value="https://example.com" autocomplete="off" required>
+            <input id="url-input" name="url" type="url" placeholder="https://example.com" value="https://example.com" autocomplete="off" required="required" />
             <label for="claim-input">Claim to check <span class="optional">(optional)</span></label>
-            <input id="claim-input" name="claim" type="text" placeholder="Example Domain" value="Example Domain" maxlength="300" autocomplete="off">
+            <input id="claim-input" name="claim" type="text" placeholder="Example Domain" value="Example Domain" maxlength="300" autocomplete="off" />
             <div class="form-row">
               <button id="preview-button" class="btn btn-primary" type="submit">Preview signed snapshot</button>
-              <button id="seal-button" class="btn btn-ghost" type="button" disabled title="Preview a page first">Seal this proof</button>
+              <button id="seal-button" class="btn btn-ghost" type="button" disabled="disabled" title="Preview a page first">Seal this proof</button>
             </div>
           </form>
           <p id="preview-status" class="status small" role="status">Enter a public URL and press Preview. No wallet, no key, no account.</p>
 
-          <div id="preview-result" class="result" hidden>
+          <div id="preview-result" class="result" hidden="hidden">
             <div class="result-top">
               <div>
                 <span class="result-label">Verdict</span>
@@ -146,7 +147,7 @@
           </article>
           <article class="tier card tier-featured">
             <div class="tier-head"><h3>Deep</h3><span class="price">$25</span></div>
-            <p>Up to <strong>5 sources</strong>; <strong>2+ matches</strong> required for <code>supported</code>.</p>
+            <p>Up to <strong>5 sources</strong>; <strong>2+ matches</strong> required="required" for <code>supported</code>.</p>
             <code>GET /api/resolve/deep</code>
           </article>
           <article class="tier card">
