@@ -1,0 +1,17 @@
+{
+  "name": "freshness-oracle-verifier",
+  "version": "0.2.0",
+  "private": false,
+  "type": "module",
+  "description": "Offline verifier SDK + attestation schema for Freshness Oracle signed web verification and resolution proofs.",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/verify.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "viem": "^2.48.11"
+  }
+}

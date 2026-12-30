@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "attestation": {
+    "oracle": "freshness-oracle",
+    "version": "1",
+    "verifiedAt": "2026-12-30T22:44:47.277Z",
+    "url": "https://example.com",
+    "finalUrl": "https://example.com/",
+    "httpStatus": 200,
+    "title": "Example Domain",
+    "description": null,
+    "contentHash": "06fe21c5fbf716d5b7fc1ef87cd418a375d9523ad36a951a1e3182a8f42526af",
+    "textChars": 171,
+    "textTruncated": false,
+    "claim": "Example Domain",
+    "claimPresent": true
+  },
+  "text": "Example Domain This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.",
+  "signature": "0xe3b58832ecd828528e9c55befa900aa74ff1ee56d854e0d59847fc22a42bd6a63875129d2c4a719cc5b958fd069681a569c92a435e3eabc334188ebc1f8437721b",
+  "signer": "0xE905883b00db53DfC2c15587ccEDc57350c928D1",
+  "verify": {
+    "scheme": "eip191",
+    "message": "{\"claim\":\"Example Domain\",\"claimPresent\":true,\"contentHash\":\"06fe21c5fbf716d5b7fc1ef87cd418a375d9523ad36a951a1e3182a8f42526af\",\"description\":null,\"finalUrl\":\"https://example.com/\",\"httpStatus\":200,\"oracle\":\"freshness-oracle\",\"textChars\":171,\"textTruncated\":false,\"title\":\"Example Domain\",\"url\":\"https://example.com\",\"verifiedAt\":\"2026-12-30T22:44:47.277Z\",\"version\":\"1\"}",
+    "how": "verifyMessage({ address: signer, message, signature })"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "ok": true,
+  "tier": "quick",
+  "priceUsd": 10,
+  "question": "Example Domain",
+  "verdict": "supported",
+  "confidence": 1,
+  "resolution": {
+    "oracle": "freshness-oracle",
+    "version": "2",
+    "product": "Resolution Oracle",
+    "tier": "quick",
+    "priceUsd": 10,
+    "resolvedAt": "2026-12-30T22:44:44.864Z",
+    "question": "Example Domain",
+    "verdict": "supported",
+    "confidence": 1,
+    "searched": false,
+    "sourcesRequested": 1,
+    "sourcesChecked": 1,
+    "sourcesFound": 1,
+    "evidence": [
+      {
+        "url": "https://example.com",
+        "finalUrl": "https://example.com/",
+        "httpStatus": 200,
+        "title": "Example Domain",
+        "found": true,
+        "keywordCoverage": 1,
+        "excerpt": "Example Domain This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.",
+        "contentHash": "06fe21c5fbf716d5b7fc1ef87cd418a375d9523ad36a951a1e3182a8f42526af",
+        "verifiedAt": "2026-12-30T22:44:44.863Z"
+      }
+    ]
+  },
+  "signature": "0x00235608a1220f231b165e136ff2bd61d4bfe447e1d7a63f4f0b19837191bf324df677fb797db562f1da51f8fc63043b75cdbd5e4f4365ada6e4583f154d31891c",
+  "signer": "0xE905883b00db53DfC2c15587ccEDc57350c928D1",
+  "verify": {
+    "scheme": "eip191",
+    "message": "{\"confidence\":1,\"evidence\":[{\"contentHash\":\"06fe21c5fbf716d5b7fc1ef87cd418a375d9523ad36a951a1e3182a8f42526af\",\"excerpt\":\"Example Domain This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.\",\"finalUrl\":\"https://example.com/\",\"found\":true,\"httpStatus\":200,\"keywordCoverage\":1,\"title\":\"Example Domain\",\"url\":\"https://example.com\",\"verifiedAt\":\"2026-12-30T22:44:44.863Z\"}],\"oracle\":\"freshness-oracle\",\"priceUsd\":10,\"product\":\"Resolution Oracle\",\"question\":\"Example Domain\",\"resolvedAt\":\"2026-12-30T22:44:44.864Z\",\"searched\":false,\"sourcesChecked\":1,\"sourcesFound\":1,\"sourcesRequested\":1,\"tier\":\"quick\",\"verdict\":\"supported\",\"version\":\"2\"}",
+    "how": "verifyMessage({ address: signer, message, signature })"
+  }
+}
