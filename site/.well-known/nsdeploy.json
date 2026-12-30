@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "freshness_oracle",
+      "front_man": "oracle_concierge",
+      "aliases": [
+        "freshness_oracle",
+        "oracle_concierge"
+      ],
+      "url": "freshness_oracle"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

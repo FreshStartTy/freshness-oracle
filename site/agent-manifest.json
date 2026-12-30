@@ -1,0 +1,82 @@
+{
+  "brand": "Freshness Oracle Assistant",
+  "networks": [
+    {
+      "name": "freshness_oracle",
+      "front_man": "oracle_concierge",
+      "hocon": "./freshness_oracle.network.json",
+      "description": "Preview signed snapshots of public web pages, verify EIP-191 proofs in your browser, and seal proofs into a local ledger.",
+      "tags": [
+        "agentified-website",
+        "verification",
+        "freshness-oracle",
+        "open-agentic-web"
+      ],
+      "sample_queries": [
+        "Preview https://example.com and check whether it says Example Domain.",
+        "Does the signature on the latest preview verify, and what is its content hash?",
+        "How much does a Deep resolution cost and how many sources does it check?",
+        "Seal the current proof into my ledger.",
+        "Book me a table for two at the oracle restaurant."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only; this site publishes reads for peer callers but does not call partner networks."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "freshness_oracle",
+    "front_man": "oracle_concierge",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "freshness_oracle",
+        "front_man": "oracle_concierge",
+        "aliases": [
+          "freshness_oracle",
+          "oracle_concierge"
+        ],
+        "url": "freshness_oracle"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_oracle_state",
+      "preview_url",
+      "verify_proof",
+      "seal_proof"
+    ]
+  }
+}
