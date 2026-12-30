@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Freshness Oracle — Open Trust Desk for the Agentic Web</title>
+  <meta name="description" content="Signed proof of what the web says right now. An open agentic website: preview any page, verify the EIP-191 signature in your browser, and let your own agents call the oracle.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#assistant">Skip to the assistant</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top" aria-label="Freshness Oracle home">
+        <span class="brand-mark" aria-hidden="true">◈</span>
+        <span>Freshness Oracle</span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#workbench">Workbench</a>
+        <a href="#assistant">Assistant</a>
+        <a href="#resolution">Resolutions</a>
+        <a href="#agents">For agents</a>
+        <a href="https://github.com/FreshStartTy/freshness-oracle" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Open Agentic Web · Trust &amp; verification desk</p>
+          <h1>Signed proof of what the web says <em>right now</em>.</h1>
+          <p class="lede">Freshness Oracle turns any URL or claim into a timestamped, content-hashed snapshot with an EIP-191 signature anyone can verify offline. One page for people, one network of agents for machines.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#workbench">Preview a page</a>
+            <a class="btn btn-ghost" href="#assistant">Talk to the oracle agents</a>
+          </div>
+          <ul class="hero-facts" aria-label="Key properties">
+            <li><strong>EIP-191</strong> signed verdicts</li>
+            <li><strong>x402</strong> USDC on Base</li>
+            <li><strong>Browser-native</strong> runtime + BYOK</li>
+            <li><strong>Public</strong> manifest &amp; network</li>
+          </ul>
+        </div>
+
+        <div class="workbench card" id="workbench">
+          <div class="card-head">
+            <div>
+              <h2>Proof workbench</h2>
+              <p class="muted small">Free signed preview from the live oracle, verified inside your browser.</p>
+            </div>
+            <span class="badge badge-live">live</span>
+          </div>
+
+          <form id="preview-form" class="form">
+            <label for="url-input">Page URL</label>
+            <input id="url-input" name="url" type="url" placeholder="https://example.com" value="https://example.com" autocomplete="off" required>
+            <label for="claim-input">Claim to check <span class="optional">(optional)</span></label>
+            <input id="claim-input" name="claim" type="text" placeholder="Example Domain" value="Example Domain" maxlength="300" autocomplete="off">
+            <div class="form-row">
+              <button id="preview-button" class="btn btn-primary" type="submit">Preview signed snapshot</button>
+              <button id="seal-button" class="btn btn-ghost" type="button" disabled title="Preview a page first">Seal this proof</button>
+            </div>
+          </form>
+          <p id="preview-status" class="status small" role="status">Enter a public URL and press Preview. No wallet, no key, no account.</p>
+
+          <div id="preview-result" class="result" hidden>
+            <div class="result-top">
+              <div>
+                <span class="result-label">Verdict</span>
+                <strong id="result-verdict">—</strong>
+              </div>
+              <span id="result-signature-badge" class="badge">signature</span>
+            </div>
+            <dl class="detail-grid">
+              <div><dt>URL</dt><dd id="result-url">—</dd></div>
+              <div><dt>Title</dt><dd id="result-title">—</dd></div>
+              <div><dt>HTTP</dt><dd id="result-http">—</dd></div>
+              <div><dt>Verified at</dt><dd id="result-time">—</dd></div>
+              <div><dt>Claim present</dt><dd id="result-claim">—</dd></div>
+              <div><dt>Signer</dt><dd id="result-signer">—</dd></div>
+              <div class="span-2"><dt>Content hash (SHA-256)</dt><dd id="result-hash" class="mono">—</dd></div>
+              <div class="span-2"><dt>Signature</dt><dd id="result-sig" class="mono clip">—</dd></div>
+            </dl>
+            <blockquote id="result-text" class="excerpt"></blockquote>
+          </div>
+
+          <div class="ledger">
+            <div class="ledger-head">
+              <span class="result-label">Sealed proofs in this browser</span>
+              <span id="ledger-count" class="badge">0</span>
+            </div>
+            <ol id="ledger-list" class="ledger-list"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="strip">
+      <div class="wrap strip-grid">
+        <div><span class="strip-num">$0.02</span><span>micro verify per URL</span></div>
+        <div><span class="strip-num">$10–$50</span><span>signed multi-source resolutions</span></div>
+        <div><span class="strip-num">50%</span><span>referral share, paid on-chain</span></div>
+        <div><span class="strip-num">1 file</span><span>portable agent network, runs in-browser</span></div>
+      </div>
+    </section>
+
+    <section id="assistant" class="section assistant" aria-labelledby="assistant-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Open agentic assistant</p>
+          <h2 id="assistant-heading">Ask the Freshness Oracle</h2>
+          <p class="section-lede">Three browser agents share one grounded job: capture a signed snapshot, audit the signature, and seal the proof. Bring your own model key; the site never pays for inference and your key never leaves your browser except to your chosen router.</p>
+        </div>
+        <p class="assistant-note small">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status" class="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the workbench above.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+        <noscript><p class="status">The assistant needs JavaScript. The workbench and all public manifests still work from the raw files.</p></noscript>
+      </div>
+    </section>
+
+    <section id="resolution" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Resolution Oracle</p>
+          <h2>Sell certainty, not scraped pages</h2>
+          <p class="section-lede">For prediction-market bots, trading agents and researchers with money on the line. Send a claim; get a signed verdict with confidence and timestamped evidence excerpts from multiple sources. Omit URLs and the oracle searches for sources automatically.</p>
+        </div>
+        <div class="tiers">
+          <article class="tier card">
+            <div class="tier-head"><h3>Quick</h3><span class="price">$10</span></div>
+            <p>Up to <strong>2 sources</strong>. A fast signed verdict for one claim.</p>
+            <code>GET /api/resolve</code>
+          </article>
+          <article class="tier card tier-featured">
+            <div class="tier-head"><h3>Deep</h3><span class="price">$25</span></div>
+            <p>Up to <strong>5 sources</strong>; <strong>2+ matches</strong> required for <code>supported</code>.</p>
+            <code>GET /api/resolve/deep</code>
+          </article>
+          <article class="tier card">
+            <div class="tier-head"><h3>Rush</h3><span class="price">$50</span></div>
+            <p>Up to <strong>10 sources</strong> for high-stakes or time-critical resolution.</p>
+            <code>GET /api/resolve/rush</code>
+          </article>
+        </div>
+        <div class="tier-foot">
+          <p class="small muted">Pay per call in USDC on Base via HTTP 402 (x402). Referrers earn 50%: append <code>&amp;ref=&lt;evm-wallet&gt;</code>, or <code>&amp;up=</code> for 40% + 10% uplink.</p>
+          <a class="btn btn-ghost" href="https://gfecgchzdozxivlrqttm.supabase.co/functions/v1/freshness-oracle/api/meta" rel="noopener">Endpoint metadata</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="agents" class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">For agents &amp; peers</p>
+          <h2>One manifest. One runtime. Any browser.</h2>
+          <p class="section-lede">This site follows the Open Agentic Web MVP profile 0.3. Another agent website can load our published network in its visitor's browser, after consent, and call the same read-only oracle capabilities through our action bridge.</p>
+        </div>
+        <div class="agent-grid">
+          <div class="card">
+            <h3>Public artifacts</h3>
+            <dl class="endpoint-list">
+              <div><dt>Network URL</dt><dd><code id="network-url">https://freshstartty.github.io/freshness-oracle/freshness_oracle</code></dd></div>
+              <div><dt>Manifest</dt><dd><a href="agent-manifest.json"><code>agent-manifest.json</code></a></dd></div>
+              <div><dt>Network file</dt><dd><a href="freshness_oracle.network.json"><code>freshness_oracle.network.json</code></a></dd></div>
+              <div><dt>Peer links</dt><dd><a href="links.json"><code>links.json</code></a></dd></div>
+              <div><dt>Discovery</dt><dd><a href=".well-known/nsdeploy.json"><code>.well-known/nsdeploy.json</code></a></dd></div>
+              <div><dt>Action bridge</dt><dd><a href="bridge/action-bridge.html"><code>bridge/action-bridge.html</code></a></dd></div>
+            </dl>
+          </div>
+          <div class="card">
+            <h3>Network &amp; tools</h3>
+            <p class="small">The published Neuro SAN graph runs entirely in the browser. It exposes four grounded site actions; three are shared read-only with any peer origin.</p>
+            <ul class="check-list">
+              <li><code>oracle_concierge</code> — front agent: previews pages and explains proofs</li>
+              <li><code>signature_auditor</code> — recomputes hashes and EIP-191 signatures</li>
+              <li><code>proof_sealer</code> — owns the irreversible seal action</li>
+              <li><code>get_oracle_state</code>, <code>preview_url</code>, <code>verify_proof</code>, <code>seal_proof</code></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Verify a proof</h3>
+            <label for="proof-json" class="small">Paste an oracle response (attestation or resolution)</label>
+            <textarea id="proof-json" rows="5" placeholder='{"attestation":{...},"signature":"0x...","signer":"0x..."}'></textarea>
+            <button id="verify-button" class="btn btn-ghost" type="button">Verify offline in browser</button>
+            <p id="verify-status" class="status small" role="status">Verification uses the same canonical JSON and EIP-191 rules as the public SDK.</p>
+          </div>
+        </div>
+        <p class="small muted agents-note">Read-only bridge actions: <code>get_oracle_state</code>, <code>preview_url</code>, <code>verify_proof</code>. Peer callers get no writes and no private data. <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md" rel="noopener">Read the specification</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p class="small muted">Freshness Oracle · open trust desk for the agentic web. Payout wallet <code>0xf9F8070DDEd90BA58ca149d68Ed4e3a55d16D8B5</code>.</p>
+      <p class="small"><a href="https://github.com/FreshStartTy/freshness-oracle" rel="noopener">Source</a> · <a href="https://github.com/FreshStartTy/freshness-oracle/blob/main/README.md" rel="noopener">Verifier SDK</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://freshness-oracle/schema/attestation.schema.json",
+  "title": "Freshness Oracle Signed Response",
+  "description": "Signed payloads returned by the Freshness Oracle x402 API: single-page verification attestations and multi-source claim resolutions.",
+  "oneOf": [
+    { "$ref": "#/$defs/VerifyResponse" },
+    { "$ref": "#/$defs/ResolveResponse" }
+  ],
+  "$defs": {
+    "EvmAddress": { "type": "string", "pattern": "^0x[a-fA-F0-9]{40}$" },
+    "Signature": { "type": "string", "pattern": "^0x[a-fA-F0-9]+$" },
+    "VerifyAttestation": {
+      "type": "object",
+      "required": ["oracle", "version", "verifiedAt", "url", "httpStatus", "contentHash"],
+      "properties": {
+        "oracle": { "const": "freshness-oracle" },
+        "version": { "type": "string" },
+        "verifiedAt": { "type": "string", "format": "date-time" },
+        "url": { "type": "string", "format": "uri" },
+        "finalUrl": { "type": "string", "format": "uri" },
+        "httpStatus": { "type": "integer" },
+        "title": { "type": ["string", "null"] },
+        "description": { "type": ["string", "null"] },
+        "contentHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "textChars": { "type": "integer" },
+        "textTruncated": { "type": "boolean" },
+        "claim": { "type": ["string", "null"] },
+        "claimPresent": { "type": ["boolean", "null"] }
+      }
+    },
+    "Evidence": {
+      "type": "object",
+      "required": ["url", "found", "keywordCoverage"],
+      "properties": {
+        "url": { "type": "string", "format": "uri" },
+        "finalUrl": { "type": "string", "format": "uri" },
+        "httpStatus": { "type": "integer" },
+        "title": { "type": ["string", "null"] },
+        "found": { "type": "boolean" },
+        "keywordCoverage": { "type": "number", "minimum": 0, "maximum": 1 },
+        "excerpt": { "type": "string" },
+        "contentHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "verifiedAt": { "type": "string", "format": "date-time" },
+        "error": { "type": "string" }
+      }
+    },
+    "Resolution": {
+      "type": "object",
+      "required": ["oracle", "version", "product", "tier", "resolvedAt", "question", "verdict", "confidence", "evidence"],
+      "properties": {
+        "oracle": { "const": "freshness-oracle" },
+        "version": { "type": "string" },
+        "product": { "const": "Resolution Oracle" },
+        "tier": { "enum": ["quick", "deep", "rush"] },
+        "priceUsd": { "type": "number" },
+        "resolvedAt": { "type": "string", "format": "date-time" },
+        "question": { "type": "string" },
+        "verdict": { "enum": ["supported", "partial", "weak_match", "not_found", "inconclusive"] },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "searched": { "type": "boolean" },
+        "sourcesRequested": { "type": "integer" },
+        "sourcesChecked": { "type": "integer" },
+        "sourcesFound": { "type": "integer" },
+        "evidence": { "type": "array", "items": { "$ref": "#/$defs/Evidence" } }
+      }
+    },
+    "VerifyResponse": {
+      "type": "object",
+      "required": ["ok", "attestation", "signature", "signer"],
+      "properties": {
+        "ok": { "const": true },
+        "attestation": { "$ref": "#/$defs/VerifyAttestation" },
+        "text": { "type": "string" },
+        "signature": { "$ref": "#/$defs/Signature" },
+        "signer": { "$ref": "#/$defs/EvmAddress" }
+      }
+    },
+    "ResolveResponse": {
+      "type": "object",
+      "required": ["ok", "resolution", "signature", "signer"],
+      "properties": {
+        "ok": { "const": true },
+        "tier": { "enum": ["quick", "deep", "rush"] },
+        "priceUsd": { "type": "number" },
+        "question": { "type": "string" },
+        "verdict": { "enum": ["supported", "partial", "weak_match", "not_found", "inconclusive"] },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "resolution": { "$ref": "#/$defs/Resolution" },
+        "signature": { "$ref": "#/$defs/Signature" },
+        "signer": { "$ref": "#/$defs/EvmAddress" }
+      }
+    }
+  }
+}
