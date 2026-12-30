@@ -1,5 +1,7 @@
 # Freshness Oracle
 
+[![Listed on MCPMails](https://mcpmails.com/directory/badge/freshness-oracle.svg)](https://mcpmails.com/directory/freshness-oracle)
+
 **Signed proof of what the web says — and signed resolutions of what's true — for AI agents.**
 
 Freshness Oracle is a live x402-paywalled API on Base. Agents send a URL and optional claim (or a question) and get back a timestamped, content-hashed snapshot or multi-source resolution with an **EIP-191 signature** anyone can verify offline.
