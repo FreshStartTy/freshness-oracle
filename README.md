@@ -1,7 +1,5 @@
 # Freshness Oracle
 
-[![Listed on MCPMails](https://mcpmails.com/directory/badge/freshness-oracle.svg)](https://mcpmails.com/directory/freshness-oracle)
-
 **Signed proof of what the web says — and signed resolutions of what's true — for AI agents.**
 
 Freshness Oracle is a live x402-paywalled API on Base. Agents send a URL and optional claim (or a question) and get back a timestamped, content-hashed snapshot or multi-source resolution with an **EIP-191 signature** anyone can verify offline.
@@ -20,6 +18,7 @@ Machine-readable discovery: `/.well-known/x402` and `/llms.txt` under that base 
 
 | Endpoint | Price (USDC on Base, x402) | What it returns |
 | --- | --- | --- |
+| `GET /api/preview?url=<url>&claim=<optional>` | **Free** | Signed snapshot preview (same attestation as verify, no payment) used by the Open Agentic Web workbench. |
 | `GET /api/verify?url=<url>&claim=<optional>` | `$0.02` | Snapshot of one URL: status, title, visible text, content hash, signature. |
 | `GET /api/resolve?claim=<q>&url=<url>` | `$10` | Quick resolution: verdict + evidence from up to 2 sources. |
 | `GET /api/resolve/deep?claim=<q>` | `$25` | Deep resolution: up to 5 sources; `supported` requires 2+ matching sources. |
